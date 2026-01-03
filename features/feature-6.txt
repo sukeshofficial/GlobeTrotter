@@ -1,0 +1,13 @@
+Feature slug: itinerary-view
+
+Backend:
+- GET /api/trips/:tripId/itinerary?view=daywise returns day-wise grouping, per-day totals.
+- GET /api/users/:id/calendar?from=&to= returns trip blocks (for calendar UI).
+- Tests: daywise grouping correctness and calendar blocks.
+
+Frontend:
+- Itinerary page: show day-wise layout; each day shows activities and expense boxes.
+- Calendar page integrated with calendar library (FullCalendar optional) using /api/users/:id/calendar.
+
+Acceptance:
+- Daywise endpoint returns expected JSON; calendar endpoint displays blocks in UI.

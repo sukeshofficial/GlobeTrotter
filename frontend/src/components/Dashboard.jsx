@@ -1,107 +1,85 @@
 import "./css/Dashboard.css";
 import { useEffect, useState } from "react";
-import {
-  geocode,
-  getPlaces,
-  getTopRegions,
-  getPlaceDetails,
-  getRoute,
-} from "../api/geoApi";
+import { api } from "../services/api";
 import banner from '../assets/banner.png';
 
+import { useNavigate } from "react-router-dom";
+
 export default function Dashboard() {
-  // ---------------- STATE ----------------
+  const navigate = useNavigate();
+  // ... state ...
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
 
-  const [selectedLocation, setSelectedLocation] = useState(null);
-
+  // Data from Backend
   const [regions, setRegions] = useState([]);
-  const [places, setPlaces] = useState([]);
+  const [trips, setTrips] = useState([]);
+  const [stats, setStats] = useState(null);
 
-  const [selectedPlace, setSelectedPlace] = useState(null);
-  const [routeInfo, setRouteInfo] = useState(null);
+  // User Profile
+  const [userProfile, setUserProfile] = useState(null);
 
-  // ---------------- SEARCH (Forward Geocode) ----------------
+  // ---------------- INITIAL LOAD ----------------
   useEffect(() => {
-    if (query.length < 3) return;
+    // Load user profile from localStorage
+    const storedUser = localStorage.getItem("userProfile");
+    if (storedUser) {
+      setUserProfile(JSON.parse(storedUser));
+    }
+
+    const fetchData = async () => {
+      try {
+        // Fetch Trip Summary (User 1 hardcoded for demo)
+        const summary = await api.getTripSummary(1);
+        setTrips(summary.recentTrips || []);
+        // setStats(summary.budgetStats); // If we display stats
+
+        // Fetch Top Regions
+        const topRegions = await api.getTopRegions();
+        setRegions(topRegions || []);
+      } catch (err) {
+        console.error("Failed to load dashboard data", err);
+      }
+    };
+    fetchData();
+  }, []);
+
+  // ---------------- SEARCH (FORWARD GEOCODE) ----------------
+  useEffect(() => {
+    if (query.length < 3) {
+      setSuggestions([]);
+      return;
+    }
 
     const t = setTimeout(async () => {
       try {
-        const data = await geocode(query);
-        setSuggestions(data || []);
-      } catch {}
+        const data = await api.geocode(query);
+        // Geoapify 'features' array
+        setSuggestions(data.map(f => ({
+          id: f.properties.place_id,
+          formatted: f.properties.formatted,
+          lat: f.properties.lat,
+          lon: f.properties.lon
+        })) || []);
+      } catch { }
     }, 300);
 
     return () => clearTimeout(t);
   }, [query]);
 
-  // ---------------- LOCATION SELECT ----------------
-  const selectLocation = async (loc) => {
-    setSelectedLocation(loc);
+  // ---------------- HANDLERS ----------------
+  const selectLocation = (loc) => {
     setQuery(loc.formatted);
     setSuggestions([]);
-
-    // Load nearby places
-    try {
-      const p = await getPlaces({
-        query: "",
-        categories: "tourism.attraction",
-        biasLat: loc.lat,
-        biasLon: loc.lon,
-      });
-      setPlaces(p || []);
-    } catch {}
-
-    // Load top regions
-    if (loc.country) {
-      try {
-        const r = await getTopRegions(loc.country);
-        setRegions(r || []);
-      } catch {}
-    }
+    console.log("Selected:", loc);
+    // In future: navigate to create trip with this location
   };
 
-  // ---------------- REGION CLICK ----------------
-  const selectRegion = async (region) => {
-    if (!region.samplePlace) return;
-
-    try {
-      const p = await getPlaces({
-        query: "",
-        categories: "tourism.attraction",
-        biasLat: region.samplePlace.lat,
-        biasLon: region.samplePlace.lon,
-      });
-      setPlaces(p || []);
-    } catch {}
+  const planTrip = () => {
+    navigate("/create-trip");
   };
 
-  // ---------------- PLACE CLICK ----------------
-  const selectPlace = async (place) => {
-    setSelectedPlace(place);
-    try {
-      await getPlaceDetails(place.id); // details fetched, stored if needed later
-    } catch {}
-  };
-
-  // ---------------- PLAN TRIP (ROUTE PREVIEW) ----------------
-  const planTrip = async () => {
-    if (!selectedLocation || !selectedPlace) return;
-
-    try {
-      const r = await getRoute({
-        srcLat: selectedLocation.lat,
-        srcLon: selectedLocation.lon,
-        dstLat: selectedPlace.lat,
-        dstLon: selectedPlace.lon,
-      });
-      setRouteInfo(r);
-      console.log("Route preview:", r);
-    } catch {}
-  };
-
-  // ---------------- JSX (UNCHANGED STRUCTURE) ----------------
+  // ---------------- JSX ----------------
   return (
     <div className="page dashboard-page ">
       <div className="card dashboard-card">
@@ -109,63 +87,81 @@ export default function Dashboard() {
         {/* Navbar */}
         <div className="dashboard-navbar">
           <h3>GlobeTrotter</h3>
-          <div className="avatar dashboard-avatar" style={{ width: "40px", height: "40px" }} />
+          <div
+            className="avatar dashboard-avatar"
+            style={{
+              width: "40px",
+              height: "40px",
+              backgroundImage: userProfile?.profilePhoto
+                ? `url(http://localhost:5000${userProfile.profilePhoto})`
+                : undefined,
+              backgroundSize: "cover",
+              backgroundPosition: "center"
+            }}
+          />
         </div>
 
         {/* Banner */}
         <div className="dashboard-banner">
-          <img src={banner} className="dashboard-banner"/>
+          <img src={banner} className="dashboard-banner-img" alt="Banner" />
+          <div className="banner-text">
+            <h2>Plan your next journey</h2>
+          </div>
         </div>
 
         {/* Search & Controls */}
         <div className="dashboard-controls">
-          <input
-            className="input dashboard-search"
-            placeholder="Search bar..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+          <div className="search-container">
+            <input
+              className="input dashboard-search"
+              placeholder="Where to next?"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            {suggestions.length > 0 && (
+              <ul className="search-suggestions">
+                {suggestions.map((s) => (
+                  <li key={s.id} onClick={() => selectLocation(s)}>
+                    {s.formatted}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
           <button className="btn">Group by</button>
           <button className="btn">Filter</button>
           <button className="btn">Sort by</button>
         </div>
-
-        {/* Autocomplete (logic only, no new UI) */}
-        {suggestions.length > 0 && (
-          <ul>
-            {suggestions.map((s) => (
-              <li key={s.id} onClick={() => selectLocation(s)}>
-                {s.formatted}
-              </li>
-            ))}
-          </ul>
-        )}
 
         {/* Top Regional Selections */}
         <h4 className="dashboard-section-title">
           Top Regional Selections
         </h4>
         <div className="dashboard-regions">
-          {regions.map((r, i) => (
-            <div
-              key={i}
-              className="region-card"
-              onClick={() => selectRegion(r)}
-            />
+          {regions.length === 0 ? <p>Loading regions...</p> : regions.map((r, i) => (
+            <div key={i} className="region-card" style={{ backgroundImage: `url(${r.imageUrl})` }}>
+              <div className="region-info">
+                <h5>{r.name}</h5>
+                <p>{r.placeCount} places</p>
+              </div>
+            </div>
           ))}
         </div>
 
-        {/* Previous Trips (used as Nearby Places) */}
+        {/* Previous Trips */}
         <h4 className="dashboard-section-title">
           Previous Trips
         </h4>
         <div className="dashboard-trips">
-          {places.map((p, i) => (
-            <div
-              key={i}
-              className="trip-card"
-              onClick={() => selectPlace(p)}
-            />
+          {trips.length === 0 ? <p>No recent trips found.</p> : trips.map((t, i) => (
+            <div key={i} className="trip-card">
+              <div className="trip-info">
+                <h5>{t.destination}</h5>
+                <p>{new Date(t.startDate).toLocaleDateString()} - {new Date(t.endDate).toLocaleDateString()}</p>
+                {t.budget && <span className="trip-budget">${t.budget}</span>}
+              </div>
+            </div>
           ))}
         </div>
 

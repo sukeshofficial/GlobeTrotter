@@ -1,0 +1,13 @@
+Feature slug: admin-dashboard
+
+Backend:
+- GET /api/admin/stats -> trips per month, top cities, popular activities
+- Must be admin-protected (JWT + isAdmin flag)
+- Tests: stats endpoint correctness
+
+Frontend:
+- Admin page with charts and top lists (simple static charts)
+- Admin user management list (simple table)
+
+Acceptance:
+- Endpoint returns stats and admin UI displays them.

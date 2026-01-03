@@ -1,0 +1,14 @@
+Feature slug: user-profile
+
+Backend:
+- GET /api/users/:id
+- PUT /api/users/:id (update profile fields)
+- DELETE /api/users/:id (soft-delete)
+- Tests: update & delete flows.
+
+Frontend:
+- Profile page with edit form and saved destinations list (from places saved by user).
+- Tests: form submit.
+
+Acceptance:
+- Profile GET/PUT works and UI updates accordingly.

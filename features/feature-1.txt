@@ -1,0 +1,15 @@
+Feature slug: dashboard-home
+
+Backend:
+- Endpoint GET /api/trips/summary?userId={id} returning small dataset for home: recent trips, recommended cities (from places table), budget highlights (calc).
+- Implement caching for /api/top-regions (12 hours).
+- Add seed: 3 trips, 5 places.
+
+Frontend:
+- Implement Dashboard layout (banner, search box, top regions grid, previous trips).
+- Hook search box to /api/external/geocode (proxy).
+- Show "Plan a trip" button that opens Create Trip modal (no backend create required yet).
+
+Acceptance:
+- Dashboard loads with seed data from backend.
+- Postman: curl GET /api/trips/summary returns seeded result.

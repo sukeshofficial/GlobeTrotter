@@ -1,0 +1,15 @@
+Feature slug: itinerary-builder
+
+Backend:
+- Add reorder endpoint: PATCH /api/trips/:tripId/reorder-stops { stopIds: [..ordered] }
+- Add computed stop totals endpoint: GET /api/trips/:tripId/totals
+- Logic: sequence integer ordering; on reorder update sequences.
+- Tests: reorder and totals correctness.
+
+Frontend:
+- Drag & drop reorder UI for stops (or up/down buttons).
+- Add section UI (stop card) with date range + budget placeholder.
+- Connect reorder with backend.
+
+Acceptance:
+- Reorder via API reflects in GET trip response; totals are accurate.

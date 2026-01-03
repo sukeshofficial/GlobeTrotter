@@ -1,0 +1,35 @@
+You are building the backend for GlobeTrotter. You will receive a list of backend tasks (one at a time). For each task, follow these rules:
+
+Global backend rules:
+- Language: Node.js (ES6), Express for server, Prisma for ORM, PostgreSQL for DB.
+- Structure: use modular folders: src/controllers, src/services, src/routes, src/models (prisma schema), src/middleware, src/utils, prisma/migrations, tests/.
+- Provide Docker Compose with services: api, postgres, redis. The API's Dockerfile should support local dev and test.
+- Use environment variables stored in .env.example (do not include secrets). Required env keys: PORT, DATABASE_URL, JWT_SECRET, GEOAPIFY_KEY, REDIS_URL.
+- Implement robust input validation (Joi or express-validator) and error handling middleware.
+- Each endpoint must include OpenAPI (yaml) doc or Postman collection entry.
+- Unit tests: use Jest and supertest for HTTP routes.
+
+For each backend task you receive:
+1) Add/modify database schema via Prisma migration.
+2) Implement controllers/services/routes as specified.
+3) Add seed script in prisma/seed.js for demo data (if needed).
+4) Add at least 3 unit tests for the new endpoints.
+5) Provide Postman examples and a curl command that proves the happy path.
+6) Produce `<task-slug>-feature-complete.json` containing:
+   {
+     "feature": "<Task Name>",
+     "routes_added": ["GET /api/xxx", ...],
+     "migrations": ["20260103_add_places_table"],
+     "tests_passed": true,
+     "test_output": "...",
+     "notes": "short notes"
+   }
+
+Security & infra:
+- Geoapify calls must be proxied under `/api/external/places` and cached in Redis for 10 minutes.
+- Wikimedia image fetch: accept wikidata id and return the canonical image URL (256/512 px variants).
+- Public share: implement short-token share link table (`trip_shares`) and `GET /public/itinerary/:token` that returns read-only JSON. Cache public shares in Redis for fast serving.
+
+Deliver each backend task as a separate PR/zip with tests and run instructions.
+
+Start implementing only when given a single backend task prompt. Do not bundle tasks.

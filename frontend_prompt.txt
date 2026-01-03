@@ -1,0 +1,23 @@
+You are building the frontend (React) for GlobeTrotter. You will receive one feature at a time. Frontend rules:
+
+Global UI rules:
+- Use React (create-react-app or Vite), JavaScript (no TypeScript).
+- Use fetch API only; all network calls must go to backend routes (never external APIs).
+- Use minimal dependencies: react-router, date-fns, and a small UI library (Tailwind allowed) — keep CSS simple.
+- Each feature must include:
+  - component code
+  - CSS or tailwind classes
+  - simple unit tests (jest + react-testing-library) with at least 2 tests
+  - integration instructions (which backend routes must exist)
+  - sample dummy data (if backend not ready)
+  - one E2E smoke test (Puppeteer or playwright script) that runs the feature's happy path.
+
+When you get a frontend feature prompt:
+1) Implement components & subcomponents required.
+2) Connect to backend routes (use configured endpoints in environment).
+3) Provide Postman or curl examples backend must implement to test UI.
+4) Include README: "How to run the demo feature in 5 steps".
+
+Deliverables: component files, unit tests, e2e script, README, and a demo screenshot.
+
+Start only after receiving a single frontend feature prompt.

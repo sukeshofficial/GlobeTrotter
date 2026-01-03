@@ -75,6 +75,9 @@
 /* =========================
    SEARCH & CONTROLS
 ========================= */
+/* =========================
+   SEARCH & CONTROLS
+========================= */
 .dashboard-controls {
   display: grid;
   grid-template-columns: 1fr auto auto auto;
@@ -82,8 +85,41 @@
   margin-bottom: 24px;
 }
 
+/* Container for search input + suggestions */
+.search-container {
+    position: relative;
+    width: 100%;
+}
+
 .dashboard-search {
   width: 100%;
+}
+
+.search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    list-style: none;
+    padding: 8px 0;
+    margin-top: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.search-suggestions li {
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.search-suggestions li:hover {
+    background-color: #f3f4f6;
 }
 
 /* =========================
@@ -108,6 +144,38 @@
   height: 120px;
   border-radius: 12px;
   background: #f3f4f6;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.region-card:hover {
+    transform: scale(1.02);
+}
+
+.region-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    padding: 8px;
+    color: white;
+}
+
+.region-info h5 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.region-info p {
+    margin: 0;
+    font-size: 11px;
+    opacity: 0.9;
 }
 
 /* =========================
@@ -124,6 +192,41 @@
   height: 200px;
   border-radius: 14px;
   background: #f3f4f6;
+  padding: 16px;
+  display: flex;
+  flex-direction: column-reverse; /* Info at bottom */
+  position: relative;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.trip-card:hover {
+    border-color: #3b82f6;
+}
+
+.trip-info h5 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    color: #111827;
+}
+
+.trip-info p {
+    margin: 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.trip-budget {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 500;
 }
 
 /* =========================
@@ -137,11 +240,44 @@
 
 .plan-btn {
   width: 160px;
+  height: 48px; /* Bigger button */
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.plan-btn:hover {
+    background-color: #1d4ed8;
 }
 
 .btn {
     height: 30px;
-    padding: 0px;
+    padding: 0 12px; 
+    border: 1px solid #d1d5db;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* =========================
+   BANNER TEXT
+========================= */
+.banner-text {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+.banner-text h2 {
+    margin: 0;
+    font-size: 24px;
+}
+.dashboard-banner {
+    position: relative; /* For absolute children */
 }
 
 /* =========================

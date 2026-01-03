@@ -1,0 +1,13 @@
+Feature slug: trips-listing
+
+Backend:
+- GET /api/trips?userId={id}&status={ongoing|upcoming|completed}
+- Implement simple logic to derive status from dates.
+- Pagination.
+
+Frontend:
+- Trips listing grouped by status (ongoing, upcoming, completed) and clickable to open trip details (itinerary view).
+- Tests: list rendering and grouping.
+
+Acceptance:
+- GET returns grouped list and frontend displays groups with sample items.

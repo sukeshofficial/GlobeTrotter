@@ -1,0 +1,14 @@
+Feature slug: public-share
+
+Backend:
+- POST /api/trips/:tripId/share -> generates short token, saves in trip_shares table, returns /public/itinerary/:token
+- GET /public/itinerary/:token -> returns read-only itinerary JSON (cached in Redis).
+- Tests: share generation and public read.
+
+Frontend:
+- Public read-only itinerary page that fetches /public/itinerary/:token.
+- No auth flow for public page.
+- Add "Copy Trip" button that hits backend share route.
+
+Acceptance:
+- Creating share returns link and public page returns itinerary JSON.

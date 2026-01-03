@@ -1,0 +1,21 @@
+Feature slug: create-trip
+
+Backend:
+- Prisma models: Trip, Stop, Activity minimal schema:
+  Trip { id, ownerId, title, description, start_date, end_date, currency, createdAt }
+  Stop { id, tripId, sequence, cityName, start_date, end_date }
+  Activity { id, stopId, name, start_datetime, duration_hours, cost, type }
+- Endpoints:
+  - POST /api/trips (create trip)
+  - POST /api/trips/:tripId/stops
+  - POST /api/stops/:stopId/activities
+  - GET /api/trips/:tripId (returns trip, stops, activities, totals)
+- Add migration + seed.
+- Tests: create trip + add stop + add activity + fetch trip.
+
+Frontend:
+- Create Trip form that calls POST /api/trips and allows adding stops (local UI first).
+- After backend endpoints exist, wire creation flow to real API.
+
+Acceptance:
+- Can create trip via Postman and retrieve it with stops and activities.
