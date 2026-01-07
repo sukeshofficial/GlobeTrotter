@@ -1,29 +1,10 @@
-const express = require("express");
-const { body } = require("express-validator");
-const authController = require("../controllers/auth.controller");
+import express from 'express';
+import { login, logout, signup } from '../controllers/auth.controller.js';
 
 const router = express.Router();
-const upload = require("../middleware/upload.middleware");
 
-router.post(
-  "/register",
-  upload.single("profilePhoto"),
-  authController.register
-);
+router.get("/signup", signup);
+router.get("/login", login);
+router.get("/logout", logout);
 
-router.post(
-  "/register",
-  [
-    body("firstName").notEmpty(),
-    body("lastName").notEmpty(),
-    body("email").isEmail(),
-    body("password").isLength({ min: 6 })
-  ],
-  authController.register
-);
-
-router.post("/login", authController.login);
-
-router.get("/user-by-email", authController.getUserByEmail);
-
-module.exports = router;
+export default router;

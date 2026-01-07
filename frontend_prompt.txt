@@ -1,23 +1,125 @@
-You are building the frontend (React) for GlobeTrotter. You will receive one feature at a time. Frontend rules:
+You are reviewing the current completed state of the GlobeTrotter travel app hackathon project.
 
-Global UI rules:
-- Use React (create-react-app or Vite), JavaScript (no TypeScript).
-- Use fetch API only; all network calls must go to backend routes (never external APIs).
-- Use minimal dependencies: react-router, date-fns, and a small UI library (Tailwind allowed) — keep CSS simple.
-- Each feature must include:
-  - component code
-  - CSS or tailwind classes
-  - simple unit tests (jest + react-testing-library) with at least 2 tests
-  - integration instructions (which backend routes must exist)
-  - sample dummy data (if backend not ready)
-  - one E2E smoke test (Puppeteer or playwright script) that runs the feature's happy path.
+Tech Stack (Confirmed & Implemented):
 
-When you get a frontend feature prompt:
-1) Implement components & subcomponents required.
-2) Connect to backend routes (use configured endpoints in environment).
-3) Provide Postman or curl examples backend must implement to test UI.
-4) Include README: "How to run the demo feature in 5 steps".
+Frontend: React (JSX only, no TypeScript)
 
-Deliverables: component files, unit tests, e2e script, README, and a demo screenshot.
+Backend: Node.js + Express
 
-Start only after receiving a single frontend feature prompt.
+External APIs: Geoapify (accessed ONLY via backend proxy)
+
+Security: Geoapify API key stored in .env, never exposed to frontend
+
+Frontend communicates only with backend proxy (fetch)
+
+Frontend – Completed:
+
+Dashboard UI layout is fully implemented with:
+
+Navbar
+
+Banner section
+
+Search & controls section
+
+Top Regional Selections section
+
+Previous Trips section
+
+Footer with “+ Plan a trip” button
+
+Existing CSS and layout preserved (UI structure not altered)
+
+Centralized API helper (geoApi.js) is created and used for all network calls:
+
+/geocode (forward geocoding)
+
+/reverse (reverse geocoding support)
+
+/places (nearby places / POIs)
+
+/place-details (place metadata)
+
+/top-regions (regional discovery)
+
+/route (route preview)
+
+Uses fetch() only
+
+Handles network errors centrally
+
+Dashboard → API integration is completed without changing JSX structure:
+
+Search bar triggers forward geocoding
+
+Selecting a location:
+
+Stores latitude/longitude
+
+Triggers nearby places search
+
+Triggers top-regions discovery by country
+
+Top Regional Selections section:
+
+Populated using /top-regions
+
+Clicking a region triggers nearby places search using sample coordinates
+
+Previous Trips section:
+
+Dynamically populated using /places (nearby POIs)
+
+Clicking a card selects a place
+
+“+ Plan a trip” button:
+
+Triggers /route API call using selected location and place
+
+Route data successfully returned and stored
+
+Backend – Completed:
+
+Express backend with proxy pattern is implemented:
+
+All Geoapify calls are routed via /api/external/*
+
+Frontend never calls Geoapify directly
+
+Backend endpoints implemented and functional:
+
+GET /api/external/geocode
+
+GET /api/external/reverse
+
+GET /api/external/places
+
+GET /api/external/place-details
+
+GET /api/external/top-regions
+
+GET /api/external/route
+
+Security & stability measures implemented:
+
+Environment variables loaded via dotenv
+
+API keys stored in .env
+
+Rate limiting middleware implemented
+
+Missing dependency (express-rate-limit) identified and installed
+
+Backend crash resolved and server runs successfully
+
+System Integrity:
+
+Frontend ↔ Backend connectivity verified
+
+No API keys exposed to browser
+
+No mock or static JSON used for core features
+
+Architecture is hackathon-safe and demo-ready
+
+End of completed status. Do not infer future work.
