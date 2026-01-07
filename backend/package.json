@@ -6,17 +6,16 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-<<<<<<< HEAD
     "start": "node src/server.js",
     "dev": "nodemon src/server.js"
-=======
-    "dev": "nodemon index.js"
->>>>>>> e009698959bbda13862a22b05faaff95e9176c1d
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^5.2.1"
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mongoose": "^9.1.2"
   },
   "devDependencies": {
     "nodemon": "^3.1.11"
